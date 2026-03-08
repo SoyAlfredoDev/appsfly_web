@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   AppsFly Design System - CSS Custom Properties
+   ============================================ */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #01c676;
+  --color-primary-foreground: #021f41;
+  --color-primary-hover: #02a864;
+  --color-secondary: #094fd1;
+  --color-secondary-foreground: #ffffff;
+  --color-secondary-hover: #0740a8;
+  --color-dark: #021f41;
+  --color-dark-foreground: #ffffff;
+  --color-white: #ffffff;
+
+  /* Derived / Utility Colors */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-muted: #f1f5f9;
+  --color-muted: #64748b;
+  --color-muted-foreground: #94a3b8;
+
+  /* Spacing System */
+  --spacing-section: 5rem;
+  --spacing-container: 1.5rem;
+  --container-max-width: 1280px;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --spacing-section: 6rem;
+    --spacing-container: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --spacing-section: 7rem;
+    --spacing-container: 2.5rem;
+  }
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-dark antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* Component Utilities */
+@layer components {
+  .container-app {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-container);
+    padding-right: var(--spacing-container);
+  }
+
+  /* Subtle grid pattern for sections */
+  .bg-grid-subtle {
+    background-image: linear-gradient(to right, var(--color-border-muted) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-border-muted) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Card shadow elevation */
+  .shadow-card {
+    box-shadow: 0 1px 3px 0 rgb(2 31 65 / 0.04), 0 4px 12px -2px rgb(2 31 65 / 0.08);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 6px -1px rgb(2 31 65 / 0.06), 0 12px 24px -4px rgb(2 31 65 / 0.12);
+  }
+}
